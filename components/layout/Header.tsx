@@ -1,17 +1,15 @@
-"use client"
+'use client';
 
-import { useState } from "react"
-import { Menu, X } from "lucide-react"
+import { useState } from "react";
+import { Menu } from "lucide-react";
 import {
   NavigationMenu,
-  NavigationMenuContent,
   NavigationMenuItem,
   NavigationMenuLink,
   NavigationMenuList,
-  NavigationMenuTrigger,
-} from "@/components/ui/navigation-menu"
-import { Button } from "@/components/ui/button"
-import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet"
+} from "@/components/ui/navigation-menu";
+import { Button } from "@/components/ui/button";
+import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 
 const navigationItems = [
   "ABOUT US",
@@ -22,29 +20,26 @@ const navigationItems = [
   "CUSTOM BUSINESS TOOLS",
   "SUPPORT",
   "CONTACT US",
-]
+] as const;
 
 export function Header() {
-  const [isOpen, setIsOpen] = useState(false)
+  const [isOpen, setIsOpen] = useState(false);
 
   return (
     <header className="bg-white py-3 px-6">
-      <nav className="  flex items-center justify-between">
+      <nav className="flex flex-col lg:flex-row items-center justify-between">
         {/* Logo */}
-        <div className="flex items-center space-x-2">
-          <div className="w-7 h-7 bg-gradient-to-br from-purple-600 to-purple-800 rounded transform rotate-45"></div>
-          <span className="text-lg font-bold text-gray-900">SOFTWEBIX</span>
+        <div className="flex items-center">
+          <img src="/logo.svg" alt="Softwebix Logo" className="h-16 w-auto" />
         </div>
 
         {/* Desktop Navigation */}
-        <div className="hidden lg:flex">
+        <div className="hidden lg:flex justify-end">
           <NavigationMenu>
             <NavigationMenuList className="flex items-center space-x-6">
               {navigationItems.map((item) => (
                 <NavigationMenuItem key={item}>
-                  <NavigationMenuLink
-                    className="text-xs font-bold text-gray-700 hover:text-purple-600 transition-colors cursor-pointer px-1 py-1"
-                  >
+                  <NavigationMenuLink className="text-xs font-bold text-gray-700 hover:text-purple-600 transition-colors cursor-pointer px-1 py-1">
                     {item}
                   </NavigationMenuLink>
                 </NavigationMenuItem>
@@ -79,5 +74,5 @@ export function Header() {
         </div>
       </nav>
     </header>
-  )
+  );
 }
