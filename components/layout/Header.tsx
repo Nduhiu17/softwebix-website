@@ -26,10 +26,10 @@ export function Header() {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <header className="bg-white py-3 px-6">
-      <nav className="flex flex-col lg:flex-row items-center justify-between">
+    <header className="bg-white py-3 px-6 relative z-[1000]">
+      <nav className="flex flex-col lg:flex-row items-start justify-end w-full">
         {/* Logo */}
-        <div className="flex items-center">
+        <div className="flex items-center lg:absolute lg:top-full lg:left-6 -mt-4">
           <img src="/logo.svg" alt="Softwebix Logo" className="h-16 w-auto" />
         </div>
 
